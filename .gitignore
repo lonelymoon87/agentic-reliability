@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Obsidian & local editors
+.obsidian/
+.trash/
+.vscode/
+.idea/
+
+# Hugo build outputs
+site/public/
+site/resources/
+site/.hugo_build.lock
+.hugo_build.lock

@@ -1,0 +1,85 @@
+{{- $isZH := eq .Lang "zh" -}}
+# {{ site.Title }}
+
+{{- if $isZH }}
+
+> 用 Agent 值班，和给 Agent 值班，不是一件事（Reliability of agents, not by agents）。面向生产级 AI Agent 的可靠性工程（ARE）实证笔记、故障复盘、评估框架与可复用 SKILL.md，全站每页均提供纯净 Markdown 原文（`index.md`）。
+
+## 架构速览
+
+- **系统分层**：`Model · Harness · Environment`（模型推理与漂移 · 编排循环/上下文/契约/护栏 · 真实 API/工具 Schema/数据新鲜度/权限/人机交接）
+- **四步闭环**：`Define → Build → Verify → Remediate`（先定义契约与边界，再构建确定性护栏，持续校准评估真值，按层归因并以替换和回归 Eval 闭环修复）
+- **起点原则**：测量先于控制（Measurement before control）
+
+## 核心入口
+{{- else }}
+
+> Reliability of agents, not by agents. Empirical production notes, failure postmortems, evaluation frameworks, and portable `SKILL.md` protocols for Agent Reliability Engineering (ARE). Every page serves a clean Markdown twin (`index.md`).
+
+## Architecture at a Glance
+
+- **System Anatomy**: `Model · Harness · Environment` (reasoning & upstream drift · orchestration loop, context, contracts & rails · live APIs, tool schemas, data freshness, IAM & human handoffs)
+- **Reliability Loop**: `Define → Build → Verify → Remediate` (define task contracts & blast radius, harden harness/tool boundaries, audit evaluation truth, attribute by layer and lock fixes with regression evals)
+- **Starting Principle**: Measurement before control
+
+## Core Pages
+{{- end }}
+
+{{- range slice "/are" "/about" }}
+  {{- with site.GetPage . }}
+    {{- $mdURL := printf "%sindex.md" .Permalink -}}
+    {{- with .OutputFormats.Get "MARKDOWN" }}{{ $mdURL = .Permalink }}{{ end -}}
+    {{- $desc := .Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 180) }}
+- [{{ .Title }}]({{ $mdURL }}){{ with $desc }}: {{ . }}{{ end }} (HTML: {{ .Permalink }})
+  {{- end }}
+{{- end }}
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- if $isZH }}
+
+## 生产实证文章
+{{- else }}
+
+## Posts
+{{- end }}
+
+{{- if gt (len $posts) 0 }}
+{{- range $posts.ByDate.Reverse }}
+  {{- $mdURL := printf "%sindex.md" .Permalink -}}
+  {{- with .OutputFormats.Get "MARKDOWN" }}{{ $mdURL = .Permalink }}{{ end -}}
+  {{- $desc := .Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 180) }}
+- [{{ .Title }}]({{ $mdURL }}) ({{ .Date.Format "2006-01-02" }}{{ with .Params.are_stage }}, ARE › {{ . }}{{ end }}){{ with $desc }}: {{ . }}{{ end }}
+{{- end }}
+{{- else }}
+{{- if $isZH }}
+- （暂无已发布文章）
+{{- else }}
+- (No published posts yet.)
+{{- end }}
+{{- end }}
+
+{{- if $isZH }}
+
+## 配套 Skills（GitHub 唯一信源）
+
+- [eval-reliability-audit/SKILL.md](https://raw.githubusercontent.com/lonelymoon87/agentic-reliability/main/skills/eval-reliability-audit/SKILL.md): 针对 Agent 评估脚本、LLM-as-a-Judge Prompt 与样本 JSONL 的 6 项只读可靠性审计（分母完整性、`T0`/`T1` 时间对齐、采纳回声拆分、能力/触达隔离、整体打分校准、回放遥测隔离）。([GitHub](https://github.com/lonelymoon87/agentic-reliability/blob/main/skills/eval-reliability-audit/SKILL.md))
+- [agent-incident-review/SKILL.md](https://raw.githubusercontent.com/lonelymoon87/agentic-reliability/main/skills/agent-incident-review/SKILL.md): 面向生产 Agent 故障的 4 步归因与修复复盘协议（终态判定、最早可验证分叉点、`Model/Harness/Environment` 分层、ARE 闭环漏点、修复优先级与强制回归 Eval 门禁）。([GitHub](https://github.com/lonelymoon87/agentic-reliability/blob/main/skills/agent-incident-review/SKILL.md))
+
+## 多语言与订阅
+
+- English `llms.txt`: {{ "llms.txt" | absURL }}
+- RSS Feed: {{ "zh/index.xml" | absURL }}
+- Repository: https://github.com/lonelymoon87/agentic-reliability
+{{- else }}
+
+## Companion Skills (GitHub SSOT)
+
+- [eval-reliability-audit/SKILL.md](https://raw.githubusercontent.com/lonelymoon87/agentic-reliability/main/skills/eval-reliability-audit/SKILL.md): Read-only 6-check audit protocol for production agent eval scripts, LLM-as-a-Judge prompts, and sample JSONL (denominator accounting, `T0`/`T1` temporal alignment, adoption echo split, reach-gap isolation, decomposed binary checks, and replay telemetry isolation). ([GitHub](https://github.com/lonelymoon87/agentic-reliability/blob/main/skills/eval-reliability-audit/SKILL.md))
+- [agent-incident-review/SKILL.md](https://raw.githubusercontent.com/lonelymoon87/agentic-reliability/main/skills/agent-incident-review/SKILL.md): Read-only 4-step post-incident attribution and remediation protocol mapping failures to terminal state, first verifiable divergence, `Model/Harness/Environment` layer, earliest leaking ARE stage, ranked fixes, and a mandatory regression eval gate. ([GitHub](https://github.com/lonelymoon87/agentic-reliability/blob/main/skills/agent-incident-review/SKILL.md))
+
+## Languages & Feeds
+
+- 中文 `llms.txt`: {{ "zh/llms.txt" | absURL }}
+- RSS Feed: {{ "index.xml" | absURL }}
+- Repository: https://github.com/lonelymoon87/agentic-reliability
+{{- end }}

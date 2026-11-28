@@ -1,0 +1,148 @@
+baseURL = "https://agentic-reliability.com/"
+title = "Agentic Reliability"
+theme = "PaperMod"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
+  [outputFormats.MARKDOWN]
+    mediaType = "text/markdown"
+    baseName = "index"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+  page = ["HTML", "MARKDOWN"]
+  section = ["HTML", "RSS"]
+
+[params]
+  mainSections = ["posts"]
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  disableLangToggle = false
+  displayFullLangName = true
+  disableSpecial1stPost = true
+  ShowToc = true
+  TocOpen = false
+  ShowReadingTime = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowRssButtonInSectionTermList = true
+  DateFormat = "2006-01-02"
+
+  [params.assets]
+    favicon = "/favicon.svg"
+    favicon16x16 = "/favicon.svg"
+    favicon32x32 = "/favicon.svg"
+    apple_touch_icon = "/favicon.svg"
+    safari_pinned_tab = "/favicon.svg"
+
+[languages]
+  [languages.en]
+    weight = 1
+    locale = "en-US"
+    label = "English"
+    title = "Agentic Reliability"
+
+    [languages.en.params]
+      description = "Agent Reliability Engineering (ARE): empirical production notes, failure postmortems, evaluation frameworks, and portable SKILL.md protocols."
+
+      [languages.en.params.footer]
+        text = "[llms.txt](/llms.txt) · [RSS](/index.xml) · [GitHub](https://github.com/lonelymoon87/agentic-reliability)"
+
+      [languages.en.params.homeInfoParams]
+        Title = "Agentic Reliability"
+        Content = """**Reliability of agents, not by agents.** Even when every underlying service returns `200 OK`, production AI agents across coding, support, data, and business workflows fail silently across `Model · Harness · Environment` — making Agent Reliability Engineering (ARE) the upstream extension of SRE to delegated task outcomes. This site shares empirical production notes, failure postmortems, clean Markdown endpoints (`/llms.txt` and `.md` twins), and portable `SKILL.md` protocols, starting with honest measurement before control.
+
+[Start Here: ARE v0.1 Map →](/are/)"""
+
+    [[languages.en.menu.main]]
+      identifier = "posts"
+      name = "Posts"
+      url = "/posts/"
+      weight = 10
+
+    [[languages.en.menu.main]]
+      identifier = "are"
+      name = "ARE"
+      url = "/are/"
+      weight = 20
+
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
+      weight = 30
+
+    [[languages.en.menu.main]]
+      identifier = "github"
+      name = "GitHub"
+      url = "https://github.com/lonelymoon87/agentic-reliability"
+      weight = 40
+
+  [languages.zh]
+    weight = 2
+    locale = "zh-CN"
+    label = "中文"
+    title = "Agentic Reliability"
+
+    [languages.zh.params]
+      description = "Agent 可靠性工程（ARE）：一线生产实证笔记、故障复盘、评估框架与可复用 SKILL.md。"
+
+      [languages.zh.params.footer]
+        text = "[llms.txt](/zh/llms.txt) · [RSS](/zh/index.xml) · [GitHub](https://github.com/lonelymoon87/agentic-reliability)"
+
+      [languages.zh.params.homeInfoParams]
+        Title = "Agentic Reliability"
+        Content = """**用 Agent 值班，和给 Agent 值班，不是一件事（`Reliability of agents, not by agents`）。** 当 AI Agent 进入编码、客服、数据分析与业务流关键路径，即便底层服务全部 `200 OK`，被委托的任务依然可能在 `Model · Harness · Environment` 耦合链路里静默失真；ARE 正是 SRE 向任务结果层的延伸。这里记录一线生产实证笔记、故障复盘、面向 Agent 的纯净 Markdown（`/llms.txt` 与 `.md` 原文）及可复用 `SKILL.md`，从「测量先于控制」开始。
+
+[从这里开始：ARE v0.1 框架地图 →](/zh/are/)"""
+
+    [[languages.zh.menu.main]]
+      identifier = "posts"
+      name = "文章"
+      url = "/posts/"
+      weight = 10
+
+    [[languages.zh.menu.main]]
+      identifier = "are"
+      name = "ARE 框架"
+      url = "/are/"
+      weight = 20
+
+    [[languages.zh.menu.main]]
+      identifier = "about"
+      name = "关于"
+      url = "/about/"
+      weight = 30
+
+    [[languages.zh.menu.main]]
+      identifier = "github"
+      name = "GitHub"
+      url = "https://github.com/lonelymoon87/agentic-reliability"
+      weight = 40

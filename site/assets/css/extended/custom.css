@@ -1,0 +1,188 @@
+/* Calm, minimalist technical typography inspired by lilianweng.github.io & lethain.com */
+
+:root {
+    --main-width: 740px;
+}
+
+body {
+    font-size: 16.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+}
+
+:lang(zh) body,
+html[lang^="zh"] body {
+    line-height: 1.82;
+}
+
+/* Header & hero calmness */
+.first-entry.home-info {
+    min-height: auto;
+    margin: 12px 0 32px 0;
+    padding: 4px 0 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.first-entry.home-info .entry-header h1 {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+}
+
+.first-entry.home-info .entry-content {
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--content);
+}
+
+.first-entry.home-info .entry-content p:last-child {
+    margin-bottom: 0;
+}
+
+.first-entry.home-info .entry-footer {
+    display: none;
+}
+
+/* Post titles & content hierarchy */
+.post-title {
+    font-size: 32px;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+}
+
+.post-description {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.md-content h2 {
+    margin: 36px 0 16px;
+    font-size: 23px;
+    line-height: 1.35;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.md-content h3 {
+    margin: 26px 0 12px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.md-content h4 {
+    margin: 20px 0 10px;
+    font-size: 16.5px;
+}
+
+/* Metadata row, ARE stage badge & Raw Markdown link */
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 6px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.post-meta a.are-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.post-meta a.are-stage-badge:hover {
+    border-color: var(--secondary);
+}
+
+.post-meta a.raw-md-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--secondary);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--tertiary);
+}
+
+.post-meta a.raw-md-link:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* Clean tables for technical comparisons */
+.md-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 20px 0;
+}
+
+.md-content table thead th {
+    background: var(--code-bg);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.md-content table th,
+.md-content table:not(.highlight table, .gist .highlight) td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    word-break: normal;
+}
+
+/* Restrained blockquotes */
+.md-content blockquote {
+    margin: 18px 0;
+    padding: 2px 0 2px 16px;
+    border-inline-start: 3px solid var(--tertiary);
+    color: var(--secondary);
+}
+
+/* Code readability */
+.post-content code {
+    font-size: 0.84em;
+    padding: 0.15em 0.35em;
+}
+
+.md-content pre code {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    padding: 14px 16px;
+    word-break: normal;
+}
+
+/* Calm post list cards */
+.post-entry {
+    padding: 20px 22px;
+    margin-bottom: 18px;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+    transform: none;
+    border-color: var(--secondary);
+}
+
+.entry-header h2 {
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.entry-content {
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin: 8px 0 10px;
+}

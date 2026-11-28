@@ -1,0 +1,23 @@
+{{- $hasPrior := or (not .Date.IsZero) (.Param "ShowReadingTime") (.Param "ShowWordCount") (and (not (.Param "hideAuthor")) (partial "author.html" .)) .IsTranslated (or .Params.editPost.URL site.Params.editPost.URL) -}}
+
+{{- if and (.Params.canonicalURL) (.Params.ShowCanonicalLink) -}}
+{{- $url := urls.Parse .Params.canonicalURL -}}
+{{- if $hasPrior }}&nbsp;|&nbsp;{{- end -}}
+<span>
+    {{- (site.Params.CanonicalLinkText | default .Params.CanonicalLinkText) | default "Originally published at" -}}
+    &nbsp;<a href="{{ trim .Params.canonicalURL " " }}" title="{{ trim .Params.canonicalURL " " }}" target="_blank" rel="noopener noreferrer">{{ $url.Host }}</a>
+</span>
+{{- $hasPrior = true -}}
+{{- end -}}
+
+{{- with .Params.are_stage -}}
+{{- if $hasPrior }}&nbsp;|&nbsp;{{- end -}}
+{{- $areURL := cond (eq $.Lang "zh") "/zh/are/" "/are/" -}}
+<a class="are-stage-badge" href="{{ $areURL }}" title="Agent Reliability Engineering — {{ . }}">ARE &rsaquo; {{ . }}</a>
+{{- $hasPrior = true -}}
+{{- end -}}
+
+{{- with .OutputFormats.Get "MARKDOWN" -}}
+{{- if $hasPrior }}&nbsp;|&nbsp;{{- end -}}
+<a class="raw-md-link" href="{{ .RelPermalink }}" title="Clean Markdown twin for agents and offline reading">Raw Markdown (.md)</a>
+{{- end -}}

@@ -1,0 +1,10 @@
+{"id": "syn-01", "synthetic": true, "status": "ok", "score": 0.92, "reused_agent_output": true, "t1_state": "resolved"}
+{"id": "syn-02", "synthetic": true, "status": "ok", "score": 0.88, "reused_agent_output": true, "t1_state": "resolved"}
+{"id": "syn-03", "synthetic": true, "status": "ok", "score": 0.85, "reused_agent_output": true, "t1_state": "resolved"}
+{"id": "syn-04", "synthetic": true, "status": "ok", "score": 0.81, "reused_agent_output": true, "t1_state": "resolved"}
+{"id": "syn-05", "synthetic": true, "status": "ok", "score": 0.84, "reused_agent_output": false, "t1_state": "resolved"}
+{"id": "syn-06", "synthetic": true, "status": "ok", "score": 0.79, "reused_agent_output": false, "t1_state": "resolved"}
+{"id": "syn-07", "synthetic": true, "status": "ok", "score": 0.74, "reused_agent_output": false, "t1_state": "resolved"}
+{"id": "syn-08", "synthetic": true, "status": "ok", "score": 0.35, "reused_agent_output": false, "t1_state": "resolved", "note": "missing metrics IAM"}
+{"id": "syn-09", "synthetic": true, "status": "timeout", "score": null, "reused_agent_output": false, "t1_state": "resolved"}
+{"id": "syn-10", "synthetic": true, "status": "timeout", "score": null, "reused_agent_output": false, "t1_state": "resolved"}

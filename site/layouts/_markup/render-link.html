@@ -1,0 +1,57 @@
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $href := $dest -}}
+{{- if and (not $u.IsAbs) $u.Path (strings.HasSuffix (strings.ToLower $u.Path) ".md") -}}
+  {{- $page := or .PageInner .Page -}}
+  {{- $pageDir := "" -}}
+  {{- with $page.File -}}
+    {{- $pageDir = replace .Dir "\\" "/" -}}
+  {{- end -}}
+  {{- $joined := path.Clean (path.Join (printf "/%s" $pageDir) $u.Path) -}}
+  {{- $targetLang := "" -}}
+  {{- $logicalPath := "" -}}
+  {{- $indexRe := `(?i)/_?index(?:\.([a-z]{2}(?:-[a-z]{2})?))?\.md$` -}}
+  {{- $fileRe := `(?i)(?:\.([a-z]{2}(?:-[a-z]{2})?))?\.md$` -}}
+  {{- if findRE $indexRe $joined -}}
+    {{- $m := findRESubmatch $indexRe $joined -}}
+    {{- $targetLang = lower (index (index $m 0) 1) -}}
+    {{- $logicalPath = replaceRE $indexRe "" $joined -}}
+    {{- if eq $logicalPath "" -}}
+      {{- $logicalPath = "/" -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $m := findRESubmatch $fileRe $joined -}}
+    {{- $targetLang = lower (index (index $m 0) 1) -}}
+    {{- $logicalPath = replaceRE $fileRe "" $joined -}}
+  {{- end -}}
+  {{- $target := false -}}
+  {{- if $targetLang -}}
+    {{- range hugo.Sites -}}
+      {{- if eq (lower .Language.Lang) $targetLang -}}
+        {{- with .GetPage $logicalPath -}}
+          {{- $target = . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with hugo.Sites.Default.GetPage $logicalPath -}}
+      {{- $target = . -}}
+    {{- else -}}
+      {{- with site.GetPage $logicalPath -}}
+        {{- $target = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $target -}}
+    {{- $href = $target.RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $href = printf "%s?%s" $href . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $href = printf "%s#%s" $href . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- warnf "render-link: unresolved relative markdown link %q on page %q (resolved path: %q)" $dest $page.Path $logicalPath -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>{{- /**/ -}}

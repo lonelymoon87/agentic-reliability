@@ -1,0 +1,7 @@
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
+{{- with .OutputFormats.Get "MARKDOWN" -}}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title }} (Raw Markdown)">
+{{- end -}}
+{{- with .OutputFormats.Get "LLMS" -}}
+<link rel="alternate" type="text/plain" href="{{ .Permalink }}" title="{{ site.Title }} (llms.txt)">
+{{- end -}}

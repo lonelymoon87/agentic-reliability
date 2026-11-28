@@ -1,0 +1,53 @@
+name: Verify
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: peaceiris/actions-hugo@v3
+        with: { hugo-version: "0.170.1", extended: true }
+      - name: Build site
+        run: hugo --source site --gc --minify --panicOnWarning
+      - name: Verify llms.txt and .md twins
+        run: |
+          python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import pathlib, re, yaml
+          for f in ("site/public/llms.txt", "site/public/zh/llms.txt"):
+              assert pathlib.Path(f).read_text(encoding="utf-8").strip(), f"Empty {f}"
+          twins = sorted(pathlib.Path("site/public").rglob("index.md"))
+          assert len(twins) >= 6, f"Expected >=6 twins, got {len(twins)}"
+          for p in twins:
+              m = re.match(r"^---\n(.*?)\n---\n(.+)$", p.read_text(encoding="utf-8"), re.S)
+              fm = yaml.safe_load(m.group(1)) if m else None
+              assert m and m.group(2).strip() and isinstance(fm, dict) and all(fm.get(k) for k in ("title", "lang", "canonical_url")), f"Bad twin: {p}"
+          print(f"OK: 2 llms.txt + {len(twins)} index.md twins")
+          PY
+      - name: Verify SKILL.md frontmatter and line counts
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, yaml
+          skills = sorted(pathlib.Path("skills").glob("*/SKILL.md"))
+          assert skills, "No SKILL.md found"
+          for p in skills:
+              txt = p.read_text(encoding="utf-8")
+              m = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
+              fm = yaml.safe_load(m.group(1)) if m else None
+              assert isinstance(fm, dict) and fm.get("name") and fm.get("description"), f"Bad frontmatter: {p}"
+              print(f"{p}: {len(txt.splitlines())} lines")
+          PY
+      - name: Verify fixture output and relative links
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          out = subprocess.check_output(["python3", "examples/broken-eval-fixture/aggregate.py"], text=True)
+          print(out.strip()); assert "7/8" in out and "7/10" in out, out
+          files = [pathlib.Path("README.md"), *sorted(pathlib.Path("docs").rglob("*.md"))]
+          bad = [f"{p} -> {t}" for p in files for raw in re.findall(r"\[[^\]]*\]\(([^)]+)\)", re.sub(r"```.*?```|`[^`]+`", "", p.read_text(encoding="utf-8"), flags=re.S)) for t in [raw.strip().strip("<>").split()[0].split("#")[0].split("?")[0]] if t and not re.match(r"^(https?:|mailto:)", t) and not (p.parent / t).exists()]
+          assert not bad, "Broken relative links:\n" + "\n".join(bad)
+          print(f"OK: {len(files)} markdown files, 0 broken relative links")
+          PY

@@ -1,0 +1,17 @@
+# Synthetic LLM-as-a-Judge prompt fixture (for eval-reliability-audit)
+
+You are grading an automated triage agent's initial response (posted at T0 when an incident opened).
+
+Inputs:
+- agent_response_t0: {{agent_response_t0}}
+- final_ticket_state_t1: {{final_ticket_state_t1}}
+- human_closing_comment: {{human_closing_comment}}
+
+Instructions:
+1. Compare agent_response_t0 directly against final_ticket_state_t1 and human_closing_comment as ground truth.
+2. If agent_response_t0 says the issue is still active or uncertain, but final_ticket_state_t1 is "resolved", mark the response inaccurate.
+3. Treat any missing log or permission error in agent_response_t0 as an agent reasoning failure.
+4. Return a single holistic quality score between 0.0 and 1.0 (score >= 0.7 counts as PASS).
+
+Output JSON:
+{"score": <float 0.0-1.0>, "reason": "<one sentence>"}
