@@ -2,7 +2,7 @@
 
 English | [中文总纲 (ARE v0.1)](site/content/are/index.zh.md) · [中文首发案例](site/content/posts/when-llm-as-a-judge-lies/index.zh.md)
 
-Web & agent feeds (`/llms.txt`, `.md`): `agentic-reliability.com` (DNS cutover pending; full bilingual essays and skills live in this repo below).
+Live site: [agentic-reliability.com](https://agentic-reliability.com) ([中文](https://agentic-reliability.com/zh/)) · Agent feeds: [`/llms.txt`](https://agentic-reliability.com/llms.txt) · per-post `.md` twins · [RSS](https://agentic-reliability.com/index.xml)
 
 Every underlying service returned `200 OK`, and the automated `LLM-as-a-Judge` dashboard reported a **93%** useful rate across ~150 closed production tickets a week. Re-auditing those tickets one by one against real root causes, after stripping `T0`/`T1` temporal misalignment and **49%** human-reuse echo, put actual usefulness at **42%–73%**.
 
